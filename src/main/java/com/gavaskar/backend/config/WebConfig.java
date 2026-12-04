@@ -1,6 +1,7 @@
 package com.gavaskar.backend.config;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.MediaType;
 import org.springframework.web.servlet.config.annotation.ApiVersionConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -21,7 +22,14 @@ public class WebConfig implements WebMvcConfigurer {
 //                .addSupportedVersions("1.0","2.0","3.0");
 
 
-        configurer.useQueryParam("version")
-                .addSupportedVersions("1.0","2.0","3.0");
+//        configurer.useQueryParam("version")
+//                .addSupportedVersions("1.0","2.0","3.0");
+//
+//        configurer.useRequestHeader("X-API-VERSION")
+//                  .addSupportedVersions("1.0","2.0","3.0");
+
+        configurer.useMediaTypeParameter(MediaType.parseMediaType("application/vnd.myapp.json"),"v")
+                .addSupportedVersions("1.0","2.0","3.0")
+                .setDefaultVersion("1.0");
     }
 }
